@@ -10,6 +10,13 @@ What each release holds, and the smaller items left for later. A branch that lea
 - **Prices:** Cardmarket in EUR, with an EUR | GBP switch at the ECB's daily rate.
 - **Design:** direction A, dark and binder-style, with a light theme.
 
+## Next, before v0.2: a lighter pre-push hook
+`feature/lighter-pre-push`. CI stays the gate: the ruleset keeps requiring its full `verify` before anything merges into `develop` or `main`.
+
+- The hook runs only the fast checks: the lockfile check, the Go module-cache check and a compile, not the full verify with the Postgres and frontend tests. `scripts/verify.sh` stays for running by hand.
+- It keeps running its own installed copy (`scripts/install-hooks.sh`), so a branch can't change the checks on it.
+- A stale installed copy is reported plainly ("your installed hook is out of date: run `./scripts/install-hooks.sh`") instead of surfacing as a failed check, as happened when the bundled-packages fix was merged but not installed.
+
 ## v0.2: sign in with Google or Discord
 Still run locally. Google and Discord both accept `http://localhost` redirect URLs.
 
